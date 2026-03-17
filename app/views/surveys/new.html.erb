@@ -1,0 +1,13 @@
+<h1>New Survey</h1>
+
+<%= form_with model: @survey do |f| %>
+  <div>
+    <%= f.label :question %><br />
+    <%= f.text_field :question %>
+  </div>
+
+  <div>
+    <%= f.submit "Create Survey" %>
+    <%= link_to "Back", root_path %>
+  </div>
+<% end %>

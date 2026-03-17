@@ -1,0 +1,10 @@
+<h1><%= @survey.question %></h1>
+
+<div class="actions">
+  <%= button_to "Yes", survey_survey_responses_path(@survey, answer: "yes"), method: :post %>
+  <%= button_to "No", survey_survey_responses_path(@survey, answer: "no"), method: :post %>
+</div>
+
+<p>
+  <%= link_to "Back to surveys", root_path %>
+</p>

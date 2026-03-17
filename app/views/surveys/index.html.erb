@@ -1,0 +1,27 @@
+<h1>Surveys</h1>
+
+<p>
+  <%= button_to "Create New Survey", new_survey_path, method: :get %>
+</p>
+
+<ul>
+  <% @surveys.each do |survey| %>
+    <% total = survey.total_responses.to_i %>
+    <% yes = survey.yes_responses.to_i %>
+    <% no = survey.no_responses.to_i %>
+
+    <li>
+      <strong>
+        <%= link_to survey.question, survey_path(survey) %>
+      </strong>
+      <br />
+
+      <p>
+        <%= survey_response_summary(yes: yes, no: no, total: total) %>
+      </p>
+      <small>
+        <%= last_responded_label(survey.last_responded_at) %>
+      </small>
+    </li>
+  <% end %>
+</ul>
